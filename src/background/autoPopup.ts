@@ -1,4 +1,5 @@
 import { AutoOpenPopupService } from '@/background/AutoOpenPopupService'
+import { showDownloadToast } from '@/background/downloadToast'
 import type { TakeoverConfigStore } from '@/background/TakeoverConfigStore'
 import { POPUP_PORT, POPUP_RECEIPT_EVENT } from '@/shared/autoPopup'
 import { type Browser, extensionBrowser as browser } from '@/shared/browser'
@@ -51,6 +52,7 @@ export function createAutoPopup(
         }
       }
     },
+    showToast: showDownloadToast,
     storage: browser.storage.session,
   })
 }

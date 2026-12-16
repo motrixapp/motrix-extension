@@ -24,6 +24,8 @@ interface PopupDeps {
   isOpen(windowId: number): boolean
   open(windowId: number): Promise<void>
   publish(receipt: PopupReceipt): Promise<void>
+  /** Small in-page notice used when the full task panel does not open. */
+  showToast(windowId: number): Promise<void>
   storage: {
     get(key: string): Promise<Record<string, unknown>>
     set(items: Record<string, unknown>): Promise<void>
@@ -41,9 +43,7 @@ export class AutoOpenPopupService {
 
   async captureWindow(): Promise<number | null> {
     try {
-      return this.deps.supported()
-        ? await rpcDeadline(this.deps.focusedWindow(), 500, 'popup window')
-        : null
+      return await rpcDeadline(this.deps.focusedWindow(), 500, 'popup window')
     } catch {
       return null
     }
@@ -135,19 +135,23 @@ export class AutoOpenPopupService {
             if (this.now() >= deadlineAt) throw new Error('popup expired')
             input.assertCurrent()
           }
-          if (
-            !input.enabledAtCapture ||
-            !this.deps.supported() ||
-            !input.taskId ||
-            !input.operationId
-          )
-            return
+          if (!input.taskId || !input.operationId) return
           check()
           const config = await this.deps.config()
-          if (!config.openTaskPanelAfterSubmit) return
           const state = await this.read()
           check()
           if (state.seen.includes(input.operationId)) return
+          if (
+            !input.enabledAtCapture ||
+            !config.openTaskPanelAfterSubmit ||
+            !this.deps.supported()
+          ) {
+            state.seen = [...state.seen, input.operationId].slice(-100)
+            await this.deps.storage.set({ [STORAGE_KEY]: state })
+            check()
+            await this.deps.showToast(input.windowId)
+            return
+          }
           const now = this.now()
           const previous = state.batches.find(
             (b) => b.windowId === input.windowId
