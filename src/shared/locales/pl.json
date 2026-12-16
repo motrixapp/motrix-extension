@@ -230,10 +230,13 @@
       "website": "Oficjalna strona"
     },
     "title": "Ustawienia rozszerzenia Motrix",
+    "downloadNotification": {
+      "title": "Powiadomienie o pobieraniu",
+      "description": "Pokazuj powiadomienie po dodaniu pobierania do Motrix.",
+      "small": "Małe",
+      "panel": "Pełny panel"
+    },
     "taskPanel": {
-      "title": "Panel zadań",
-      "openAfterSubmit": "Otwieraj panel zadań po dodaniu pobierania",
-      "description": "Automatycznie otwieraj panel zadań po dodaniu pobierania do Motrix, również przez menu kontekstowe i automatyczne przejmowanie. Kilka pobrań dodanych w krótkim odstępie otwiera go tylko raz.",
       "unsupported": "Wersja przeglądarki jest zbyt stara, aby automatycznie otwierać okno rozszerzenia. Zaktualizuj do Chrome / Edge 127+ lub Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Wyklucz bieżącą witrynę",
       "excludeCurrentSiteDescription": "Pozostaw pobieranie z {{site}} w przeglądarce",
       "noCurrentSite": "Ta strona nie ma domeny witryny do wykluczenia.",
-      "inheritedExclusion": "{{site}} podlega wykluczeniu dla {{domain}}. Zmień je we wszystkich ustawieniach.",
-      "taskPanelDescription": "Otwieraj po dodaniu pobierania z menu kontekstowego, przez automatyczne przejmowanie lub inną metodą"
+      "inheritedExclusion": "{{site}} podlega wykluczeniu dla {{domain}}. Zmień je we wszystkich ustawieniach."
     },
     "quickAdd": {
       "title": "Nowe zadanie",
@@ -567,7 +569,6 @@
     "previewTitle": "Podgląd offline w Safari",
     "previewHelp": "Możesz wykrywać zasoby. Łączenie z Motrix i wysyłanie pobrań nie są dostępne w tej wersji podglądowej.",
     "unsupportedFeature": "Ta funkcja nie jest dostępna w Safari.",
-    "confirmDownloadDescription": "Otwórz formularz potwierdzenia przy pobieraniu z menu kontekstowego. Wyłącz, aby wysyłać bezpośrednio do Motrix.",
-    "taskPanelDescription": "Otwórz panel zadań po dodaniu pobierania."
+    "confirmDownloadDescription": "Otwórz formularz potwierdzenia przy pobieraniu z menu kontekstowego. Wyłącz, aby wysyłać bezpośrednio do Motrix."
   }
 }

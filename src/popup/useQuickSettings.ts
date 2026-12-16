@@ -34,6 +34,7 @@ export interface QuickSettingsController {
   confirmTakeoverConsent: () => Promise<void>
   cancelTakeoverConsent: () => void
   setOpenTaskPanelAfterSubmit: (enabled: boolean) => Promise<void>
+  setShowDownloadNotification: (enabled: boolean) => Promise<void>
   setCurrentSiteExcluded: (excluded: boolean) => Promise<void>
   setNotification: (
     setting: NotificationSetting,
@@ -267,6 +268,22 @@ export function useQuickSettings(
     [persistTakeover, taskPanelSupported]
   )
 
+  const setShowDownloadNotification = useCallback(
+    async (enabled: boolean): Promise<void> => {
+      const current = takeoverRef.current
+      if (current === null || current.showDownloadNotification === enabled)
+        return
+      await persistTakeover(
+        { ...current, showDownloadNotification: enabled },
+        () =>
+          send('bg.patchDownloadNotification', {
+            showDownloadNotification: enabled,
+          })
+      )
+    },
+    [persistTakeover]
+  )
+
   const setCurrentSiteExcluded = useCallback(
     async (excluded: boolean): Promise<void> => {
       const current = takeoverRef.current
@@ -314,6 +331,7 @@ export function useQuickSettings(
       cancelTakeoverConsent,
       setDownloadMode,
       setOpenTaskPanelAfterSubmit,
+      setShowDownloadNotification,
       setCurrentSiteExcluded,
       setNotification,
     }),
@@ -335,6 +353,7 @@ export function useQuickSettings(
       setNotification,
       setDownloadMode,
       setOpenTaskPanelAfterSubmit,
+      setShowDownloadNotification,
       setCurrentSiteExcluded,
       takeover,
       takeoverSupported,

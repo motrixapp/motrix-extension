@@ -8,8 +8,8 @@ import { useNotificationCapability } from '@/components/useNotificationCapabilit
 import { SettingsTabForm } from '@/options/components/SettingsTabForm'
 import { SettingPanel } from '@/options/SettingPanel'
 import { AppearanceSection } from '@/options/sections/AppearanceSection'
+import { DownloadNotificationSection } from '@/options/sections/DownloadNotificationSection'
 import { NotificationsSection } from '@/options/sections/NotificationsSection'
-import { TaskPanelSection } from '@/options/sections/TaskPanelSection'
 import {
   type GeneralFormValues,
   generalFormSchema,
@@ -29,6 +29,7 @@ export function GeneralTab(): React.ReactElement {
     resolver: zodFormResolver(generalFormSchema),
     defaultValues: {
       openTaskPanelAfterSubmit: false,
+      showDownloadNotification: true,
       theme: 'system',
       language: 'system',
       notifyMaster: NOTIFICATIONS_DEFAULT.master,
@@ -52,6 +53,7 @@ export function GeneralTab(): React.ReactElement {
         const n = notif ?? NOTIFICATIONS_DEFAULT
         form.reset({
           openTaskPanelAfterSubmit: takeover.openTaskPanelAfterSubmit,
+          showDownloadNotification: takeover.showDownloadNotification,
           theme: theme ?? 'system',
           language: locale ?? 'system',
           notifyMaster: n.master,
@@ -73,6 +75,11 @@ export function GeneralTab(): React.ReactElement {
     if (form.getFieldState('openTaskPanelAfterSubmit').isDirty) {
       await send('bg.patchTaskPanelPreference', {
         openTaskPanelAfterSubmit: values.openTaskPanelAfterSubmit,
+      })
+    }
+    if (form.getFieldState('showDownloadNotification').isDirty) {
+      await send('bg.patchDownloadNotification', {
+        showDownloadNotification: values.showDownloadNotification,
       })
     }
     await send('bg.setNotificationsConfig', {
@@ -107,7 +114,7 @@ export function GeneralTab(): React.ReactElement {
           {supportsBackendConnections() && (
             <>
               <Separator className="my-5" />
-              <TaskPanelSection form={form} />
+              <DownloadNotificationSection form={form} />
             </>
           )}
 

@@ -24,7 +24,10 @@ function mockBg(notif: NotificationsConfig): void {
   browser.runtime.sendMessage = vi.fn(async (env) => {
     if (env.kind === 'bg.getTakeoverConfig') return TAKEOVER_DEFAULT
     if (env.kind === 'bg.getNotificationsConfig') return notif
-    if (env.kind === 'bg.patchTaskPanelPreference')
+    if (
+      env.kind === 'bg.patchTaskPanelPreference' ||
+      env.kind === 'bg.patchDownloadNotification'
+    )
       return { ...TAKEOVER_DEFAULT, ...(env.payload as object) }
     if (env.kind === 'bg.setNotificationsConfig') {
       savedNotify = env.payload as NotificationsConfig
@@ -39,7 +42,7 @@ beforeEach(() => {
 })
 
 describe('GeneralTab', () => {
-  it('loads and saves task panel opening through the same preference used by Popup', async () => {
+  it('loads and saves the download notification through the same preference used by Popup', async () => {
     render(<GeneralTab />)
     await waitFor(() =>
       expect(browser.runtime.sendMessage).toHaveBeenCalledWith({
@@ -48,15 +51,15 @@ describe('GeneralTab', () => {
       })
     )
     const control = await screen.findByRole('switch', {
-      name: /open task panel after adding a download/i,
+      name: /download notification/i,
     })
     expect(control.hasAttribute('data-disabled')).toBe(false)
     fireEvent.click(control)
     fireEvent.click(screen.getByRole('button', { name: /apply/i }))
     await waitFor(() =>
       expect(browser.runtime.sendMessage).toHaveBeenCalledWith({
-        kind: 'bg.patchTaskPanelPreference',
-        payload: { openTaskPanelAfterSubmit: true },
+        kind: 'bg.patchDownloadNotification',
+        payload: { showDownloadNotification: false },
       })
     )
     expect(browser.runtime.sendMessage).not.toHaveBeenCalledWith({

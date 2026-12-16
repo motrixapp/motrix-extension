@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { QuickSettingsPanel } from '@/popup/QuickSettingsPanel'
 import type { QuickSettingsController } from '@/popup/useQuickSettings'
@@ -16,6 +17,7 @@ function controller(
       downloadMode: 'direct',
       enabled: false,
       openTaskPanelAfterSubmit: false,
+      showDownloadNotification: true,
       consentAckVersion: 1,
       defaultAction: 'motrix',
       rules: [],
@@ -38,6 +40,7 @@ function controller(
     cancelTakeoverConsent: vi.fn(),
     setDownloadMode: vi.fn(async () => undefined),
     setOpenTaskPanelAfterSubmit: vi.fn(async () => undefined),
+    setShowDownloadNotification: vi.fn(async () => undefined),
     setCurrentSiteExcluded: vi.fn(async () => undefined),
     setNotification: vi.fn(async () => undefined),
     ...overrides,
@@ -191,10 +194,10 @@ describe('QuickSettingsPanel', () => {
     expect(
       screen
         .getByRole('switch', {
-          name: i18n.t('options.taskPanel.openAfterSubmit'),
+          name: i18n.t('options.downloadNotification.title'),
         })
         .hasAttribute('data-disabled')
-    ).toBe(true)
+    ).toBe(false)
   })
 
   it('shows the current domain and persists the new quick settings independently of takeover', () => {
@@ -213,10 +216,10 @@ describe('QuickSettingsPanel', () => {
     expect(settings.setCurrentSiteExcluded).toHaveBeenCalledWith(true)
     fireEvent.click(
       screen.getByRole('switch', {
-        name: i18n.t('options.taskPanel.openAfterSubmit'),
+        name: i18n.t('options.downloadNotification.title'),
       })
     )
-    expect(settings.setOpenTaskPanelAfterSubmit).toHaveBeenCalledWith(true)
+    expect(settings.setShowDownloadNotification).toHaveBeenCalledWith(false)
     for (const key of ['confirmLabel', 'errorLabel', 'reminderLabel']) {
       expect(
         screen.queryByRole('switch', {
@@ -224,6 +227,25 @@ describe('QuickSettingsPanel', () => {
         })
       ).toBeNull()
     }
+  })
+
+  it('switches between the small notification and the full panel', async () => {
+    const user = userEvent.setup()
+    const settings = controller()
+    render(
+      <QuickSettingsPanel controller={settings} onOpenFullSettings={vi.fn()} />
+    )
+    await user.click(
+      screen.getByRole('combobox', {
+        name: i18n.t('options.downloadNotification.title'),
+      })
+    )
+    await user.click(
+      await screen.findByRole('option', {
+        name: i18n.t('options.downloadNotification.panel'),
+      })
+    )
+    expect(settings.setOpenTaskPanelAfterSubmit).toHaveBeenCalledWith(true)
   })
 
   it.each([

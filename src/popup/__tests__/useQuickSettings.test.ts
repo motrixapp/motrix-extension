@@ -18,6 +18,7 @@ const send = vi.mocked(MessageBus.send)
 const TAKEOVER: TakeoverConfig = {
   enabled: false,
   openTaskPanelAfterSubmit: true,
+  showDownloadNotification: true,
   consentAckVersion: 0,
   defaultAction: 'chrome',
   rules: [
@@ -42,7 +43,8 @@ function mockSuccessfulBus(): void {
     if (kind === 'bg.getTakeoverConfig') return structuredClone(TAKEOVER)
     if (
       kind === 'bg.patchTakeoverEnabled' ||
-      kind === 'bg.patchTaskPanelPreference'
+      kind === 'bg.patchTaskPanelPreference' ||
+      kind === 'bg.patchDownloadNotification'
     )
       return { ...TAKEOVER, ...payload }
     if (kind === 'bg.patchSiteExclusion') {
@@ -91,6 +93,22 @@ describe('useQuickSettings', () => {
     expect(result.current.takeover).toEqual({
       ...TAKEOVER,
       openTaskPanelAfterSubmit: false,
+    })
+  })
+
+  it('turns the download notification off without changing its style', async () => {
+    mockSuccessfulBus()
+    const { result } = renderHook(() => useQuickSettings(false))
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    await act(async () => {
+      await result.current.setShowDownloadNotification(false)
+    })
+    expect(send).toHaveBeenCalledWith('bg.patchDownloadNotification', {
+      showDownloadNotification: false,
+    })
+    expect(result.current.takeover).toEqual({
+      ...TAKEOVER,
+      showDownloadNotification: false,
     })
   })
 

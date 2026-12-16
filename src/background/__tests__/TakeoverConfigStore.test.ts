@@ -33,6 +33,7 @@ describe('TakeoverConfigStore', () => {
       downloadMode: 'direct' as const,
       enabled: true,
       openTaskPanelAfterSubmit: true,
+      showDownloadNotification: false,
       consentAckVersion: 1,
       defaultAction: 'motrix' as const,
       unknownSizeAction: 'motrix' as const,
@@ -139,6 +140,21 @@ it.each([true, false])(
     expect((await store.get()).openTaskPanelAfterSubmit).toBe(!autoOpenPopup)
   }
 )
+
+it('enables notifications for existing users and keeps the panel choice when turned off', async () => {
+  const { showDownloadNotification: _show, ...legacy } = {
+    ...TAKEOVER_DEFAULT,
+    openTaskPanelAfterSubmit: true,
+  }
+  await browser.storage.local.set({ 'motrix.takeoverConfig': legacy })
+  const store = new TakeoverConfigStore()
+  expect((await store.get()).showDownloadNotification).toBe(true)
+  await store.patchDownloadNotification(false)
+  expect(await store.get()).toMatchObject({
+    showDownloadNotification: false,
+    openTaskPanelAfterSubmit: true,
+  })
+})
 
 it('prefers the new field over a conflicting legacy field', async () => {
   await browser.storage.local.set({

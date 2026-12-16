@@ -230,10 +230,13 @@
       "website": "Sito ufficiale"
     },
     "title": "Impostazioni dell’estensione Motrix",
+    "downloadNotification": {
+      "title": "Notifica di download",
+      "description": "Mostra una notifica quando un download viene aggiunto a Motrix.",
+      "small": "Piccola",
+      "panel": "Pannello completo"
+    },
     "taskPanel": {
-      "title": "Pannello attività",
-      "openAfterSubmit": "Apri il pannello attività dopo aver aggiunto un download",
-      "description": "Apre automaticamente il pannello attività quando un download viene aggiunto a Motrix, anche con clic destro o gestione automatica. Più download aggiunti in rapida successione lo aprono una sola volta.",
       "unsupported": "La versione del browser è troppo vecchia per aprire automaticamente il popup dell’estensione. Aggiorna a Chrome / Edge 127+ o Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Escludi il sito attuale",
       "excludeCurrentSiteDescription": "Mantieni nel browser i download da {{site}}",
       "noCurrentSite": "Questa pagina non ha un dominio da escludere.",
-      "inheritedExclusion": "{{site}} è incluso nell’esclusione di {{domain}}. Modificala nelle impostazioni complete.",
-      "taskPanelDescription": "Apri dopo aver aggiunto download con clic destro, gestione automatica o altri metodi"
+      "inheritedExclusion": "{{site}} è incluso nell’esclusione di {{domain}}. Modificala nelle impostazioni complete."
     },
     "quickAdd": {
       "title": "Nuova attività",
@@ -567,7 +569,6 @@
     "previewTitle": "Anteprima offline di Safari",
     "previewHelp": "Puoi rilevare risorse. La connessione a Motrix e l’invio di download non sono disponibili in questa anteprima.",
     "unsupportedFeature": "Questa funzione non è disponibile in Safari.",
-    "confirmDownloadDescription": "Apri un modulo di conferma per i download dal menu contestuale. Disattiva per inviare direttamente a Motrix.",
-    "taskPanelDescription": "Apri il pannello delle attività dopo aver aggiunto un download."
+    "confirmDownloadDescription": "Apri un modulo di conferma per i download dal menu contestuale. Disattiva per inviare direttamente a Motrix."
   }
 }

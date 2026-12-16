@@ -17,6 +17,7 @@ function fixture() {
     isOpen: vi.fn(() => false),
     open: vi.fn(async () => {}),
     publish: vi.fn(async () => {}),
+    showToast: vi.fn(async () => {}),
     storage: {
       get: vi.fn(async () => structuredClone(backing)),
       set: vi.fn(async (items: Record<string, unknown>) => {
@@ -44,6 +45,47 @@ const accepted = (operationId = 'operation-1') => ({
   endpointRevision: 0,
   enabledAtCapture: true,
   assertCurrent: () => {},
+})
+
+describe('download toast', () => {
+  it('shows once per accepted download instead of opening the disabled panel', async () => {
+    const { service, deps, configure } = fixture()
+    configure({ openTaskPanelAfterSubmit: false })
+    const input = { ...accepted(), enabledAtCapture: false }
+    await service.present(input)
+    await service.present(input)
+    expect(deps.showToast).toHaveBeenCalledExactlyOnceWith(1)
+    expect(deps.open).not.toHaveBeenCalled()
+    await service.present({ ...input, operationId: 'operation-2' })
+    expect(deps.showToast).toHaveBeenCalledTimes(2)
+  })
+
+  it.each([true, false])(
+    'shows nothing when notifications are off, panel preference: %s',
+    async (openTaskPanelAfterSubmit) => {
+      const { service, deps, configure } = fixture()
+      configure({ showDownloadNotification: false, openTaskPanelAfterSubmit })
+      await service.present(accepted())
+      expect(deps.showToast).not.toHaveBeenCalled()
+      expect(deps.open).not.toHaveBeenCalled()
+    }
+  )
+
+  it('stays hidden when the full panel opens', async () => {
+    const { service, deps } = fixture()
+    await service.present(accepted())
+    expect(deps.open).toHaveBeenCalledOnce()
+    expect(deps.showToast).not.toHaveBeenCalled()
+  })
+
+  it('works where the panel cannot open and contains injection failures', async () => {
+    const { service, deps } = fixture()
+    deps.supported.mockReturnValue(false)
+    deps.showToast.mockRejectedValue(new Error('restricted page'))
+    expect(await service.captureWindow()).toBe(1)
+    await expect(service.present(accepted())).resolves.toBeUndefined()
+    expect(deps.showToast).toHaveBeenCalledOnce()
+  })
 })
 
 describe('automatic popup presentation', () => {

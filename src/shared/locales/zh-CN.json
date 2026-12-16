@@ -230,10 +230,13 @@
       "website": "官方网站"
     },
     "title": "Motrix 扩展设置",
+    "downloadNotification": {
+      "title": "下载通知",
+      "description": "下载添加到 Motrix 后显示通知。",
+      "small": "小型",
+      "panel": "完整面板"
+    },
     "taskPanel": {
-      "title": "任务面板",
-      "openAfterSubmit": "添加下载后展开任务面板",
-      "description": "下载成功添加到 Motrix 后自动展开，右键下载和自动接管都适用。连续添加多个下载时只展开一次。",
       "unsupported": "浏览器版本过低，无法自动弹出扩展窗口。建议升级至 Chrome / Edge 127 或 Firefox 149 及以上版本。"
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "排除当前站点",
       "excludeCurrentSiteDescription": "不自动接管 {{site}} 的下载",
       "noCurrentSite": "当前页面没有可排除的网站域名。",
-      "inheritedExclusion": "{{site}} 已被 {{domain}} 的排除规则覆盖，可在完整设置中修改。",
-      "taskPanelDescription": "右键下载、自动接管等任务添加成功后展开"
+      "inheritedExclusion": "{{site}} 已被 {{domain}} 的排除规则覆盖，可在完整设置中修改。"
     },
     "quickAdd": {
       "title": "新建任务",
@@ -567,7 +569,6 @@
     "previewTitle": "Safari 离线预览",
     "previewHelp": "可以发现网页资源。此预览版暂不支持连接 Motrix 或发送下载任务。",
     "unsupportedFeature": "Safari 暂不支持此功能。",
-    "confirmDownloadDescription": "右键下载时先打开确认表单；关闭后直接发送到 Motrix。",
-    "taskPanelDescription": "添加下载成功后自动展开任务面板。"
+    "confirmDownloadDescription": "右键下载时先打开确认表单；关闭后直接发送到 Motrix。"
   }
 }

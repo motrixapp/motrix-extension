@@ -230,10 +230,13 @@
       "website": "Site officiel"
     },
     "title": "Réglages de l’extension Motrix",
+    "downloadNotification": {
+      "title": "Notification de téléchargement",
+      "description": "Affiche une notification lorsqu’un téléchargement est ajouté à Motrix.",
+      "small": "Petite",
+      "panel": "Panneau complet"
+    },
     "taskPanel": {
-      "title": "Panneau des tâches",
-      "openAfterSubmit": "Ouvrir le panneau des tâches après l’ajout d’un téléchargement",
-      "description": "Ouvre automatiquement le panneau des tâches lorsqu’un téléchargement est ajouté à Motrix, y compris par clic droit ou prise en charge automatique. Plusieurs ajouts rapprochés ne l’ouvrent qu’une fois.",
       "unsupported": "Votre navigateur est trop ancien pour ouvrir automatiquement la fenêtre de l’extension. Veuillez passer à Chrome / Edge 127+ ou Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Exclure le site actuel",
       "excludeCurrentSiteDescription": "Conserver les téléchargements de {{site}} dans le navigateur",
       "noCurrentSite": "Cette page n’a pas de domaine à exclure.",
-      "inheritedExclusion": "{{site}} est couvert par l’exclusion de {{domain}}. Modifiez-la dans tous les réglages.",
-      "taskPanelDescription": "Ouvrir après l’ajout de téléchargements par clic droit, prise en charge automatique ou toute autre méthode"
+      "inheritedExclusion": "{{site}} est couvert par l’exclusion de {{domain}}. Modifiez-la dans tous les réglages."
     },
     "quickAdd": {
       "title": "Nouvelle tâche",
@@ -567,7 +569,6 @@
     "previewTitle": "Aperçu hors ligne Safari",
     "previewHelp": "Vous pouvez détecter des ressources. La connexion à Motrix et l’envoi de téléchargements ne sont pas disponibles dans cet aperçu.",
     "unsupportedFeature": "Cette fonctionnalité n’est pas disponible dans Safari.",
-    "confirmDownloadDescription": "Afficher un formulaire de confirmation pour les téléchargements par clic droit. Désactiver pour envoyer directement à Motrix.",
-    "taskPanelDescription": "Ouvrir le panneau des tâches après l’ajout d’un téléchargement."
+    "confirmDownloadDescription": "Afficher un formulaire de confirmation pour les téléchargements par clic droit. Désactiver pour envoyer directement à Motrix."
   }
 }

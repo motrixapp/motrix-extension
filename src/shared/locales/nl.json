@@ -230,10 +230,13 @@
       "website": "Officiële website"
     },
     "title": "Instellingen van de Motrix-extensie",
+    "downloadNotification": {
+      "title": "Downloadmelding",
+      "description": "Toon een melding wanneer een download aan Motrix is toegevoegd.",
+      "small": "Klein",
+      "panel": "Volledig paneel"
+    },
     "taskPanel": {
-      "title": "Takenpaneel",
-      "openAfterSubmit": "Takenpaneel openen na het toevoegen van een download",
-      "description": "Open het takenpaneel automatisch wanneer een download aan Motrix wordt toegevoegd, ook via de rechtermuisknop of automatische overname. Bij meerdere downloads kort na elkaar wordt het slechts één keer geopend.",
       "unsupported": "Je browserversie is te oud om het extensievenster automatisch te openen. Werk bij naar Chrome / Edge 127+ of Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Huidige website uitsluiten",
       "excludeCurrentSiteDescription": "Downloads van {{site}} in de browser houden",
       "noCurrentSite": "Deze pagina heeft geen websitedomein om uit te sluiten.",
-      "inheritedExclusion": "{{site}} valt onder de uitzondering voor {{domain}}. Wijzig deze bij alle instellingen.",
-      "taskPanelDescription": "Openen wanneer downloads worden toegevoegd via de rechtermuisknop, automatische overname of op andere manieren"
+      "inheritedExclusion": "{{site}} valt onder de uitzondering voor {{domain}}. Wijzig deze bij alle instellingen."
     },
     "quickAdd": {
       "title": "Nieuwe taak",
@@ -567,7 +569,6 @@
     "previewTitle": "Offlinevoorbeeld voor Safari",
     "previewHelp": "Je kunt bronnen vinden. Verbinden met Motrix en downloads verzenden zijn niet beschikbaar in dit voorbeeld.",
     "unsupportedFeature": "Deze functie is niet beschikbaar in Safari.",
-    "confirmDownloadDescription": "Open een bevestigingsformulier bij downloads via rechtsklikken. Schakel uit om direct naar Motrix te sturen.",
-    "taskPanelDescription": "Open het takenpaneel nadat een download is toegevoegd."
+    "confirmDownloadDescription": "Open een bevestigingsformulier bij downloads via rechtsklikken. Schakel uit om direct naar Motrix te sturen."
   }
 }

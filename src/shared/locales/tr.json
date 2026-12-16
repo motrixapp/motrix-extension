@@ -230,10 +230,13 @@
       "website": "Resmî web sitesi"
     },
     "title": "Motrix Uzantısı Ayarları",
+    "downloadNotification": {
+      "title": "İndirme bildirimi",
+      "description": "Motrix’e bir indirme eklendiğinde bildirim gösterir.",
+      "small": "Küçük",
+      "panel": "Tam panel"
+    },
     "taskPanel": {
-      "title": "Görev paneli",
-      "openAfterSubmit": "İndirme eklendikten sonra görev panelini aç",
-      "description": "Sağ tıkla indirme ve otomatik devralma dahil, Motrix’e bir indirme eklendiğinde paneli otomatik açar. Art arda eklenen indirmelerde yalnızca bir kez açılır.",
       "unsupported": "Tarayıcı sürümünüz, uzantı penceresini otomatik açmak için çok eski. Lütfen Chrome / Edge 127+ veya Firefox 149+ sürümüne yükseltin."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Geçerli siteyi hariç tut",
       "excludeCurrentSiteDescription": "{{site}} indirmelerini tarayıcıda tut",
       "noCurrentSite": "Bu sayfanın hariç tutulabilecek bir alan adı yok.",
-      "inheritedExclusion": "{{site}}, {{domain}} için tanımlanan hariç tutma kuralı kapsamındadır. Tüm ayarlar bölümünden düzenleyin.",
-      "taskPanelDescription": "Sağ tık, otomatik devralma veya diğer yollarla indirme eklendikten sonra aç"
+      "inheritedExclusion": "{{site}}, {{domain}} için tanımlanan hariç tutma kuralı kapsamındadır. Tüm ayarlar bölümünden düzenleyin."
     },
     "quickAdd": {
       "title": "Yeni görev",
@@ -567,7 +569,6 @@
     "previewTitle": "Safari çevrimdışı önizlemesi",
     "previewHelp": "Kaynakları keşfedebilirsiniz. Bu önizlemede Motrix bağlantısı ve indirme gönderme kullanılamaz.",
     "unsupportedFeature": "Bu özellik Safari’de kullanılamaz.",
-    "confirmDownloadDescription": "Sağ tıklamayla başlatılan indirmeler için onay formu aç. Doğrudan Motrix’e göndermek için kapat.",
-    "taskPanelDescription": "İndirme eklendikten sonra görev panelini aç."
+    "confirmDownloadDescription": "Sağ tıklamayla başlatılan indirmeler için onay formu aç. Doğrudan Motrix’e göndermek için kapat."
   }
 }

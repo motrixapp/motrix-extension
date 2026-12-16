@@ -33,6 +33,7 @@ beforeEach(() => {
     if (env.kind === 'bg.getTakeoverConfig')
       return {
         openTaskPanelAfterSubmit: false,
+        showDownloadNotification: true,
         enabled: false,
         consentAckVersion: 0,
         defaultAction: 'motrix',
@@ -106,7 +107,7 @@ describe('options App', () => {
     ).toBeTruthy()
     expect(
       screen.getByRole('switch', {
-        name: /open task panel after adding a download|添加下载后展开任务面板/i,
+        name: /download notification|下载通知/i,
       })
     ).toBeTruthy()
     expect(screen.queryByRole('spinbutton')).toBeNull()
@@ -119,7 +120,7 @@ describe('options App', () => {
     await waitFor(() => {
       expect(
         screen.queryByRole('switch', {
-          name: /open task panel after adding a download|添加下载后展开任务面板/i,
+          name: /download notification|下载通知/i,
         })
       ).toBeNull()
       expect(screen.queryByRole('combobox', { name: /theme|主题/i })).toBeNull()

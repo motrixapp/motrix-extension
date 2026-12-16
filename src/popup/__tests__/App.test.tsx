@@ -760,6 +760,7 @@ it.each(['header', 'quick settings'])(
           defaultAction: 'motrix',
           rules: [],
           openTaskPanelAfterSubmit: false,
+          showDownloadNotification: true,
         }
       return baseSend(message)
     })

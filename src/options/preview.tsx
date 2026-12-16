@@ -2,7 +2,11 @@ import '@/styles/globals.css'
 import { createRoot } from 'react-dom/client'
 import type { NotificationsConfig } from '@/shared/notifications'
 import { resolveLocale } from '@/shared/supportedLocales'
-import { TAKEOVER_DEFAULT, type TakeoverSettings } from '@/shared/takeover'
+import {
+  TAKEOVER_DEFAULT,
+  type TakeoverConfig,
+  type TakeoverSettings,
+} from '@/shared/takeover'
 
 const previewParams = new URLSearchParams(location.search)
 let previewNotifications: NotificationsConfig = {
@@ -273,9 +277,10 @@ const previewRuntime = {
         }
         return previewTakeover
       case 'bg.patchTaskPanelPreference':
+      case 'bg.patchDownloadNotification':
         previewTakeover = {
           ...previewTakeover,
-          ...(request.payload as { openTaskPanelAfterSubmit: boolean }),
+          ...(request.payload as Partial<TakeoverConfig>),
         }
         return previewTakeover
       case 'bg.setTakeoverConfig':

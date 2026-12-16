@@ -230,10 +230,13 @@
       "website": "Lloc web oficial"
     },
     "title": "Configuració de l'extensió Motrix",
+    "downloadNotification": {
+      "title": "Notificació de baixada",
+      "description": "Mostra una notificació quan s’afegeix una baixada a Motrix.",
+      "small": "Petita",
+      "panel": "Panell complet"
+    },
     "taskPanel": {
-      "title": "Tauler de tasques",
-      "openAfterSubmit": "Obre el tauler de tasques després d'afegir una baixada",
-      "description": "Obre automàticament el tauler de tasques quan s'afegeix una baixada a Motrix, també des del menú contextual o amb la gestió automàtica. Si s'afegeixen diverses baixades seguides, només s'obre una vegada.",
       "unsupported": "La versió del navegador és massa antiga per obrir la finestra de l’extensió automàticament. Actualitza a Chrome / Edge 127+ o Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Exclou el lloc actual",
       "excludeCurrentSiteDescription": "Mantén les baixades de {{site}} al navegador",
       "noCurrentSite": "Aquesta pàgina no té cap domini web que es pugui excloure.",
-      "inheritedExclusion": "{{site}} està cobert per l'exclusió de {{domain}}. Edita-la a la configuració completa.",
-      "taskPanelDescription": "Obre quan s'afegeixin baixades des del menú contextual, la gestió automàtica o altres vies"
+      "inheritedExclusion": "{{site}} està cobert per l'exclusió de {{domain}}. Edita-la a la configuració completa."
     },
     "quickAdd": {
       "title": "Tasca nova",
@@ -567,7 +569,6 @@
     "previewTitle": "Vista prèvia sense connexió del Safari",
     "previewHelp": "Pots detectar recursos. La connexió a Motrix i l’enviament de baixades no estan disponibles en aquesta vista prèvia.",
     "unsupportedFeature": "Aquesta funció no està disponible al Safari.",
-    "confirmDownloadDescription": "Obre un formulari de confirmació per a les baixades amb el botó dret. Desactiva-ho per enviar directament a Motrix.",
-    "taskPanelDescription": "Obre el tauler de tasques després d’afegir una baixada."
+    "confirmDownloadDescription": "Obre un formulari de confirmació per a les baixades amb el botó dret. Desactiva-ho per enviar directament a Motrix."
   }
 }

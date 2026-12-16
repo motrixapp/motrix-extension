@@ -421,6 +421,9 @@ bus.on('bg.patchDownloadMode', ({ downloadMode }) =>
 bus.on('bg.patchTaskPanelPreference', ({ openTaskPanelAfterSubmit }) =>
   takeoverConfigStore.patchTaskPanelPreference(openTaskPanelAfterSubmit)
 )
+bus.on('bg.patchDownloadNotification', ({ showDownloadNotification }) =>
+  takeoverConfigStore.patchDownloadNotification(showDownloadNotification)
+)
 bus.on('bg.patchSiteExclusion', ({ domain, excluded }) =>
   takeoverConfigStore.patchSiteExclusion(domain, excluded)
 )

@@ -230,10 +230,13 @@
       "website": "Hivatalos webhely"
     },
     "title": "Motrix-bővítmény beállításai",
+    "downloadNotification": {
+      "title": "Letöltési értesítés",
+      "description": "Értesítés megjelenítése, amikor egy letöltés bekerül a Motrixba.",
+      "small": "Kicsi",
+      "panel": "Teljes panel"
+    },
     "taskPanel": {
-      "title": "Feladatpanel",
-      "openAfterSubmit": "Feladatpanel megnyitása letöltés hozzáadása után",
-      "description": "Automatikusan megnyitja a feladatpanelt, amikor letöltés kerül a Motrixba, akár jobb kattintással, akár automatikus átvétellel. Több gyorsan egymás után hozzáadott letöltés csak egyszer nyitja meg.",
       "unsupported": "A böngésző verziója túl régi a bővítmény automatikus megnyitásához. Frissítsen Chrome / Edge 127+ vagy Firefox 149+ verzióra."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Aktuális webhely kizárása",
       "excludeCurrentSiteDescription": "A(z) {{site}} letöltései maradjanak a böngészőben",
       "noCurrentSite": "Az oldalnak nincs kizárható webhelydomainje.",
-      "inheritedExclusion": "A(z) {{site}} a(z) {{domain}} kizárása alá tartozik. Az összes beállításnál módosíthatod.",
-      "taskPanelDescription": "Megnyitás jobb kattintással, automatikus átvétellel vagy más módon hozzáadott letöltések után"
+      "inheritedExclusion": "A(z) {{site}} a(z) {{domain}} kizárása alá tartozik. Az összes beállításnál módosíthatod."
     },
     "quickAdd": {
       "title": "Új feladat",
@@ -567,7 +569,6 @@
     "previewTitle": "Safari offline előzetes",
     "previewHelp": "Az erőforrások felderíthetők. A Motrixhoz való csatlakozás és a letöltések küldése ebben az előzetesben nem érhető el.",
     "unsupportedFeature": "Ez a funkció nem érhető el a Safariban.",
-    "confirmDownloadDescription": "Megerősítő űrlap megnyitása a helyi menüből indított letöltéseknél. Kikapcsolva közvetlenül a Motrixnak küldi.",
-    "taskPanelDescription": "A feladatpanel megnyitása letöltés hozzáadása után."
+    "confirmDownloadDescription": "Megerősítő űrlap megnyitása a helyi menüből indított letöltéseknél. Kikapcsolva közvetlenül a Motrixnak küldi."
   }
 }

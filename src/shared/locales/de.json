@@ -230,10 +230,13 @@
       "website": "Offizielle Website"
     },
     "title": "Einstellungen der Motrix-Erweiterung",
+    "downloadNotification": {
+      "title": "Download-Benachrichtigung",
+      "description": "Zeigt eine Benachrichtigung an, sobald ein Download zu Motrix hinzugefügt wurde.",
+      "small": "Klein",
+      "panel": "Ganzes Panel"
+    },
     "taskPanel": {
-      "title": "Aufgabenbereich",
-      "openAfterSubmit": "Aufgabenbereich nach dem Hinzufügen eines Downloads öffnen",
-      "description": "Öffnet den Aufgabenbereich, sobald ein Download zu Motrix hinzugefügt wurde, auch per Rechtsklick oder automatischer Übernahme. Bei mehreren Downloads kurz hintereinander wird er nur einmal geöffnet.",
       "unsupported": "Ihre Browserversion ist zu alt, um das Erweiterungsfenster automatisch zu öffnen. Bitte aktualisieren Sie auf Chrome / Edge 127+ oder Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Aktuelle Website ausschließen",
       "excludeCurrentSiteDescription": "Downloads von {{site}} im Browser lassen",
       "noCurrentSite": "Diese Seite hat keine Website-Domain, die ausgeschlossen werden kann.",
-      "inheritedExclusion": "{{site}} fällt unter den Ausschluss für {{domain}}. Bearbeiten Sie ihn in den vollständigen Einstellungen.",
-      "taskPanelDescription": "Nach dem Hinzufügen von Downloads per Rechtsklick, Übernahme oder anderen Wegen öffnen"
+      "inheritedExclusion": "{{site}} fällt unter den Ausschluss für {{domain}}. Bearbeiten Sie ihn in den vollständigen Einstellungen."
     },
     "quickAdd": {
       "title": "Neue Aufgabe",
@@ -567,7 +569,6 @@
     "previewTitle": "Safari-Offlinevorschau",
     "previewHelp": "Sie können Ressourcen finden. Die Verbindung zu Motrix und das Senden von Downloads sind in dieser Vorschau nicht verfügbar.",
     "unsupportedFeature": "Diese Funktion ist in Safari nicht verfügbar.",
-    "confirmDownloadDescription": "Bei Downloads per Rechtsklick ein Bestätigungsformular öffnen. Deaktivieren, um direkt an Motrix zu senden.",
-    "taskPanelDescription": "Öffne die Aufgabenübersicht nach dem Hinzufügen eines Downloads."
+    "confirmDownloadDescription": "Bei Downloads per Rechtsklick ein Bestätigungsformular öffnen. Deaktivieren, um direkt an Motrix zu senden."
   }
 }

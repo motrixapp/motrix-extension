@@ -230,10 +230,13 @@
       "website": "Official website"
     },
     "title": "Motrix Extension Settings",
+    "downloadNotification": {
+      "title": "Download notification",
+      "description": "Show a notification when a download is added to Motrix.",
+      "small": "Small",
+      "panel": "Full panel"
+    },
     "taskPanel": {
-      "title": "Task panel",
-      "openAfterSubmit": "Open task panel after adding a download",
-      "description": "Automatically open the task panel after a download is added to Motrix, including right-click downloads and automatic takeover. Multiple downloads added in quick succession open it only once.",
       "unsupported": "Your browser version is too old to open the extension popup automatically. Please upgrade to Chrome / Edge 127+ or Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Exclude current site",
       "excludeCurrentSiteDescription": "Keep downloads from {{site}} in the browser",
       "noCurrentSite": "This page has no website domain to exclude.",
-      "inheritedExclusion": "{{site}} is covered by the exclusion for {{domain}}. Edit it in full settings.",
-      "taskPanelDescription": "Open after right-click downloads, automatic takeover, or other downloads are added"
+      "inheritedExclusion": "{{site}} is covered by the exclusion for {{domain}}. Edit it in full settings."
     },
     "quickAdd": {
       "title": "New task",
@@ -567,7 +569,6 @@
     "previewTitle": "Safari offline preview",
     "previewHelp": "You can discover resources. Connecting to Motrix and sending downloads are not available in this preview.",
     "unsupportedFeature": "This feature is not available in Safari.",
-    "confirmDownloadDescription": "Open a confirmation form for right-click downloads. Turn off to send directly to Motrix.",
-    "taskPanelDescription": "Open the task panel after a download is added."
+    "confirmDownloadDescription": "Open a confirmation form for right-click downloads. Turn off to send directly to Motrix."
   }
 }
