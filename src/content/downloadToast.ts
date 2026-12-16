@@ -7,7 +7,8 @@ export interface DownloadToastOptions {
 }
 
 /**
- * Render a small, non-interactive toast in the page's top corner.
+ * Render a small, non-interactive toast in the page's top corner. A download
+ * added while one is visible hides it first, then slides it in again.
  *
  * Injected with `scripting.executeScript({ func })`, so it is serialized and
  * must stay self-contained: no imports or outer-scope references.
@@ -16,8 +17,19 @@ export interface DownloadToastOptions {
  */
 export function renderDownloadToast(options: DownloadToastOptions): void {
   const hostId = 'motrix-download-toast'
+  const replayEvent = 'motrix-download-toast-replay'
   const visibleMs = 2500
+  const transitionMs = 180
   const svgNamespace = 'http://www.w3.org/2000/svg'
+
+  const existing = document.getElementById(hostId)
+  if (existing) {
+    // A live toast cancels the event to acknowledge it. One left behind by a
+    // reloaded extension does not, so replace that one.
+    const replay = new Event(replayEvent, { cancelable: true })
+    if (!existing.dispatchEvent(replay)) return
+    existing.remove()
+  }
 
   const dark = options.theme
     ? options.theme === 'dark'
@@ -26,7 +38,6 @@ export function renderDownloadToast(options: DownloadToastOptions): void {
     '(prefers-reduced-motion: reduce)'
   ).matches
 
-  document.getElementById(hostId)?.remove()
   const host = document.createElement('div')
   host.id = hostId
   host.style.cssText = [
@@ -87,16 +98,46 @@ export function renderDownloadToast(options: DownloadToastOptions): void {
   const visibleFrame = reducedMotion
     ? { opacity: 1 }
     : { opacity: 1, transform: 'translateY(0)' }
-  toast.animate([hiddenFrame, visibleFrame], {
-    duration: 180,
-    easing: 'ease-out',
-  })
-  setTimeout(() => {
-    toast.animate([visibleFrame, hiddenFrame], {
-      duration: 180,
+  let phase: 'entering' | 'visible' | 'leaving' = 'entering'
+  let replayRequested = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+
+  const enter = (): void => {
+    phase = 'entering'
+    replayRequested = false
+    toast.animate([hiddenFrame, visibleFrame], {
+      duration: transitionMs,
+      easing: 'ease-out',
+    })
+    timer = setTimeout(() => {
+      phase = 'visible'
+      timer = setTimeout(leave, visibleMs)
+    }, transitionMs)
+  }
+  const leave = (): void => {
+    phase = 'leaving'
+    clearTimeout(timer)
+    const exit = toast.animate([visibleFrame, hiddenFrame], {
+      duration: transitionMs,
       easing: 'ease-in',
       fill: 'forwards',
     })
-    setTimeout(() => host.remove(), 180)
-  }, visibleMs)
+    timer = setTimeout(() => {
+      if (!replayRequested) {
+        host.remove()
+        return
+      }
+      exit.cancel()
+      enter()
+    }, transitionMs)
+  }
+  host.addEventListener(replayEvent, (event) => {
+    event.preventDefault()
+    // Downloads arriving during a transition share it, so a burst cannot
+    // restart the animation midway.
+    if (phase === 'entering') return
+    replayRequested = true
+    if (phase === 'visible') leave()
+  })
+  enter()
 }
