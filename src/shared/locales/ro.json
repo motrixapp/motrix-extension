@@ -230,10 +230,13 @@
       "website": "Site oficial"
     },
     "title": "Setările extensiei Motrix",
+    "downloadNotification": {
+      "title": "Notificare de descărcare",
+      "description": "Afișează o notificare când o descărcare este adăugată în Motrix.",
+      "small": "Mică",
+      "panel": "Panou complet"
+    },
     "taskPanel": {
-      "title": "Panoul de sarcini",
-      "openAfterSubmit": "Deschide panoul de sarcini după adăugarea unei descărcări",
-      "description": "Deschide automat panoul de sarcini când se adaugă o descărcare în Motrix, inclusiv din meniul contextual sau prin preluare automată. Mai multe descărcări adăugate rapid îl deschid o singură dată.",
       "unsupported": "Versiunea browserului este prea veche pentru a deschide automat extensia. Actualizează la Chrome / Edge 127+ sau Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Exclude site-ul curent",
       "excludeCurrentSiteDescription": "Păstrează descărcările de pe {{site}} în browser",
       "noCurrentSite": "Această pagină nu are un domeniu web de exclus.",
-      "inheritedExclusion": "{{site}} este acoperit de excluderea pentru {{domain}}. Modific-o în setările complete.",
-      "taskPanelDescription": "Deschide după adăugarea descărcărilor din meniul contextual, prin preluare automată sau prin alte metode"
+      "inheritedExclusion": "{{site}} este acoperit de excluderea pentru {{domain}}. Modific-o în setările complete."
     },
     "quickAdd": {
       "title": "Sarcină nouă",
@@ -567,7 +569,6 @@
     "previewTitle": "Previzualizare offline Safari",
     "previewHelp": "Poți detecta resurse. Conectarea la Motrix și trimiterea descărcărilor nu sunt disponibile în această previzualizare.",
     "unsupportedFeature": "Această funcție nu este disponibilă în Safari.",
-    "confirmDownloadDescription": "Deschide un formular de confirmare pentru descărcările din meniul contextual. Dezactivează pentru a trimite direct la Motrix.",
-    "taskPanelDescription": "Deschide panoul de sarcini după adăugarea unei descărcări."
+    "confirmDownloadDescription": "Deschide un formular de confirmare pentru descărcările din meniul contextual. Dezactivează pentru a trimite direct la Motrix."
   }
 }

@@ -138,6 +138,7 @@ export class AutoOpenPopupService {
           if (!input.taskId || !input.operationId) return
           check()
           const config = await this.deps.config()
+          if (!config.showDownloadNotification) return
           const state = await this.read()
           check()
           if (state.seen.includes(input.operationId)) return
@@ -186,6 +187,7 @@ export class AutoOpenPopupService {
           check()
           if (
             focused !== input.windowId ||
+            !currentConfig.showDownloadNotification ||
             !currentConfig.openTaskPanelAfterSubmit
           )
             return

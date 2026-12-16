@@ -230,10 +230,13 @@
       "website": "Trang web chính thức"
     },
     "title": "Cài đặt tiện ích Motrix",
+    "downloadNotification": {
+      "title": "Thông báo tải xuống",
+      "description": "Hiển thị thông báo khi một lượt tải xuống được thêm vào Motrix.",
+      "small": "Nhỏ",
+      "panel": "Bảng đầy đủ"
+    },
     "taskPanel": {
-      "title": "Bảng tác vụ",
-      "openAfterSubmit": "Mở bảng tác vụ sau khi thêm lượt tải xuống",
-      "description": "Tự động mở bảng khi thêm lượt tải xuống vào Motrix, kể cả qua menu chuột phải và tiếp quản tự động. Khi thêm nhiều lượt tải liên tiếp, bảng chỉ mở một lần.",
       "unsupported": "Phiên bản trình duyệt quá cũ để tự động mở cửa sổ tiện ích. Vui lòng nâng cấp lên Chrome / Edge 127+ hoặc Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Loại trừ trang hiện tại",
       "excludeCurrentSiteDescription": "Giữ lượt tải từ {{site}} trong trình duyệt",
       "noCurrentSite": "Trang này không có tên miền website để loại trừ.",
-      "inheritedExclusion": "{{site}} nằm trong phạm vi loại trừ của {{domain}}. Chỉnh sửa trong phần Cài đặt đầy đủ.",
-      "taskPanelDescription": "Mở sau khi thêm lượt tải qua chuột phải, tiếp quản tự động hoặc cách khác"
+      "inheritedExclusion": "{{site}} nằm trong phạm vi loại trừ của {{domain}}. Chỉnh sửa trong phần Cài đặt đầy đủ."
     },
     "quickAdd": {
       "title": "Tác vụ mới",
@@ -567,7 +569,6 @@
     "previewTitle": "Bản xem trước ngoại tuyến Safari",
     "previewHelp": "Bạn có thể tìm tài nguyên. Bản xem trước này chưa hỗ trợ kết nối với Motrix hoặc gửi lượt tải xuống.",
     "unsupportedFeature": "Tính năng này không có trên Safari.",
-    "confirmDownloadDescription": "Mở biểu mẫu xác nhận khi tải xuống bằng chuột phải. Tắt để gửi trực tiếp đến Motrix.",
-    "taskPanelDescription": "Mở bảng tác vụ sau khi thêm lượt tải xuống."
+    "confirmDownloadDescription": "Mở biểu mẫu xác nhận khi tải xuống bằng chuột phải. Tắt để gửi trực tiếp đến Motrix."
   }
 }

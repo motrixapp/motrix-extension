@@ -230,10 +230,13 @@
       "website": "공식 웹사이트"
     },
     "title": "Motrix 확장 프로그램 설정",
+    "downloadNotification": {
+      "title": "다운로드 알림",
+      "description": "다운로드가 Motrix에 추가되면 알림을 표시합니다.",
+      "small": "작게",
+      "panel": "전체 패널"
+    },
     "taskPanel": {
-      "title": "작업 패널",
-      "openAfterSubmit": "다운로드 추가 후 작업 패널 열기",
-      "description": "Motrix에 다운로드가 추가되면 작업 패널을 자동으로 엽니다. 마우스 오른쪽 버튼으로 추가하거나 자동으로 넘긴 다운로드에도 적용됩니다. 여러 다운로드를 연속으로 추가하면 한 번만 열립니다.",
       "unsupported": "브라우저 버전이 낮아 확장 프로그램 팝업을 자동으로 열 수 없습니다. Chrome / Edge 127 이상 또는 Firefox 149 이상으로 업데이트하세요."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "현재 사이트 제외",
       "excludeCurrentSiteDescription": "{{site}}의 다운로드를 브라우저에서 처리",
       "noCurrentSite": "이 페이지에는 제외할 웹사이트 도메인이 없습니다.",
-      "inheritedExclusion": "{{site}}는 {{domain}}의 제외 규칙에 포함됩니다. 전체 설정에서 변경하세요.",
-      "taskPanelDescription": "오른쪽 클릭, 자동 인계 등으로 다운로드를 추가한 후 열기"
+      "inheritedExclusion": "{{site}}는 {{domain}}의 제외 규칙에 포함됩니다. 전체 설정에서 변경하세요."
     },
     "quickAdd": {
       "title": "새 작업",
@@ -567,7 +569,6 @@
     "previewTitle": "Safari 오프라인 미리보기",
     "previewHelp": "페이지의 리소스를 찾을 수 있습니다. 이 미리보기에서는 Motrix 연결과 다운로드 전송을 사용할 수 없습니다.",
     "unsupportedFeature": "Safari에서는 이 기능을 사용할 수 없습니다.",
-    "confirmDownloadDescription": "마우스 오른쪽 버튼으로 다운로드할 때 확인 양식을 엽니다. 끄면 Motrix로 바로 전송합니다.",
-    "taskPanelDescription": "다운로드를 추가한 후 작업 패널을 엽니다."
+    "confirmDownloadDescription": "마우스 오른쪽 버튼으로 다운로드할 때 확인 양식을 엽니다. 끄면 Motrix로 바로 전송합니다."
   }
 }

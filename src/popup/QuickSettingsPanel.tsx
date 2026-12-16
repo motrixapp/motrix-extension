@@ -1,6 +1,7 @@
 import { ChevronRight, Settings } from 'lucide-react'
 import { memo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DownloadNotificationStyleSelect } from '@/components/download-notification-style-select'
 import { TakeoverConsentDialog } from '@/components/takeover-consent-dialog'
 import { TakeoverPairingDialog } from '@/components/takeover-pairing-dialog'
 import { Button } from '@/components/ui/button'
@@ -32,6 +33,8 @@ export interface QuickSettingRowProps {
   description: string
   checked: boolean
   disabled?: boolean
+  /** Compact control for a choice that applies while the switch is on. */
+  children?: React.ReactNode
   onCheckedChange: (checked: boolean) => void
 }
 
@@ -42,6 +45,7 @@ export function QuickSettingRow({
   description,
   checked,
   disabled = false,
+  children,
   onCheckedChange,
 }: QuickSettingRowProps): React.ReactElement {
   return (
@@ -50,7 +54,7 @@ export function QuickSettingRow({
       data-disabled={disabled ? 'true' : undefined}
       className="flex min-h-[55px] shrink-0 items-center justify-between gap-3 px-3 py-2 transition-colors hover:bg-muted/30 data-[disabled=true]:opacity-55"
     >
-      <span className="min-w-0">
+      <span className="min-w-0 flex-1">
         <label
           id={`${id}-label`}
           htmlFor={id}
@@ -69,6 +73,7 @@ export function QuickSettingRow({
           {description}
         </span>
       </span>
+      {children}
       <Switch
         id={id}
         checked={checked}
@@ -212,23 +217,35 @@ export const QuickSettingsPanel = memo(function QuickSettingsPanel({
                 </>
               )}
               <QuickSettingRow
-                id="quick-task-panel-switch"
-                title={t('options.taskPanel.openAfterSubmit')}
+                id="quick-download-notification-switch"
+                title={t('options.downloadNotification.title')}
                 description={t(
                   controller.taskPanelSupported
-                    ? supportsDownloadTakeover()
-                      ? 'popup.quickSettings.taskPanelDescription'
-                      : 'safari.taskPanelDescription'
+                    ? 'options.downloadNotification.description'
                     : supportsDownloadTakeover()
                       ? 'options.taskPanel.unsupported'
                       : 'safari.unsupportedFeature'
                 )}
-                checked={takeover.openTaskPanelAfterSubmit}
-                disabled={controlsDisabled || !controller.taskPanelSupported}
+                checked={takeover.showDownloadNotification}
+                disabled={controlsDisabled}
                 onCheckedChange={(checked) =>
-                  void controller.setOpenTaskPanelAfterSubmit(checked)
+                  void controller.setShowDownloadNotification(checked)
                 }
-              />
+              >
+                <DownloadNotificationStyleSelect
+                  size="sm"
+                  className="shrink-0 text-xs"
+                  labelledBy="quick-download-notification-switch-label"
+                  openPanel={takeover.openTaskPanelAfterSubmit}
+                  panelSupported={controller.taskPanelSupported}
+                  disabled={
+                    controlsDisabled || !takeover.showDownloadNotification
+                  }
+                  onOpenPanelChange={(openPanel) =>
+                    void controller.setOpenTaskPanelAfterSubmit(openPanel)
+                  }
+                />
+              </QuickSettingRow>
               {notificationsSupported && (
                 <QuickSettingRow
                   id="quick-notifications-master-switch"

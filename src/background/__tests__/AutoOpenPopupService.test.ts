@@ -60,6 +60,17 @@ describe('download toast', () => {
     expect(deps.showToast).toHaveBeenCalledTimes(2)
   })
 
+  it.each([true, false])(
+    'shows nothing when notifications are off, panel preference: %s',
+    async (openTaskPanelAfterSubmit) => {
+      const { service, deps, configure } = fixture()
+      configure({ showDownloadNotification: false, openTaskPanelAfterSubmit })
+      await service.present(accepted())
+      expect(deps.showToast).not.toHaveBeenCalled()
+      expect(deps.open).not.toHaveBeenCalled()
+    }
+  )
+
   it('stays hidden when the full panel opens', async () => {
     const { service, deps } = fixture()
     await service.present(accepted())

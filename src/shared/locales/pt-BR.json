@@ -230,10 +230,13 @@
       "website": "Site oficial"
     },
     "title": "Configurações da extensão Motrix",
+    "downloadNotification": {
+      "title": "Notificação de download",
+      "description": "Mostra uma notificação quando um download é adicionado ao Motrix.",
+      "small": "Pequena",
+      "panel": "Painel completo"
+    },
     "taskPanel": {
-      "title": "Painel de tarefas",
-      "openAfterSubmit": "Abrir o painel de tarefas após adicionar um download",
-      "description": "Abre automaticamente o painel quando um download é adicionado ao Motrix, inclusive pelo botão direito ou pela captura automática. Vários downloads adicionados em sequência abrem o painel apenas uma vez.",
       "unsupported": "A versão do navegador é antiga demais para abrir o popup da extensão automaticamente. Atualize para Chrome / Edge 127+ ou Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Excluir o site atual",
       "excludeCurrentSiteDescription": "Manter os downloads de {{site}} no navegador",
       "noCurrentSite": "Esta página não tem um domínio de site para excluir.",
-      "inheritedExclusion": "{{site}} está coberto pela exclusão de {{domain}}. Edite nas configurações completas.",
-      "taskPanelDescription": "Abrir após adicionar downloads por clique direito, captura automática ou outros meios"
+      "inheritedExclusion": "{{site}} está coberto pela exclusão de {{domain}}. Edite nas configurações completas."
     },
     "quickAdd": {
       "title": "Nova tarefa",
@@ -567,7 +569,6 @@
     "previewTitle": "Prévia offline do Safari",
     "previewHelp": "Você pode detectar recursos. A conexão ao Motrix e o envio de downloads não estão disponíveis nesta prévia.",
     "unsupportedFeature": "Este recurso não está disponível no Safari.",
-    "confirmDownloadDescription": "Abrir um formulário de confirmação ao baixar pelo botão direito. Desative para enviar diretamente ao Motrix.",
-    "taskPanelDescription": "Abrir o painel de tarefas após adicionar um download."
+    "confirmDownloadDescription": "Abrir um formulário de confirmação ao baixar pelo botão direito. Desative para enviar diretamente ao Motrix."
   }
 }

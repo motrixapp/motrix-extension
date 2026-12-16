@@ -31,6 +31,7 @@ export type TakeoverFormValues = z.infer<typeof takeoverFormSchema>
 
 export const generalFormSchema = z.object({
   openTaskPanelAfterSubmit: z.boolean(),
+  showDownloadNotification: z.boolean(),
   theme: z.enum(['system', 'light', 'dark']),
   language: z.enum(['system', ...SUPPORTED_LOCALES]),
   notifyMaster: z.boolean(),

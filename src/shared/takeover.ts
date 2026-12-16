@@ -11,6 +11,8 @@ export interface TakeoverConfig {
   downloadMode: DownloadMode
   /** Applies to every accepted submission, independently of automatic takeover. */
   openTaskPanelAfterSubmit: boolean
+  /** Show the small toast, or the task panel when the option above is set. */
+  showDownloadNotification: boolean
   enabled: boolean
   /** Bumped acknowledgement of the cookie-consent dialog; 0 = never consented. */
   consentAckVersion: number
@@ -20,7 +22,10 @@ export interface TakeoverConfig {
   rules: TakeoverRule[]
 }
 
-export type TakeoverSettings = Omit<TakeoverConfig, 'openTaskPanelAfterSubmit'>
+export type TakeoverSettings = Omit<
+  TakeoverConfig,
+  'openTaskPanelAfterSubmit' | 'showDownloadNotification'
+>
 
 /** Normalized download under consideration (browser-agnostic). */
 export interface TakeoverTarget {
@@ -57,6 +62,7 @@ export interface RawTarget {
 export const TAKEOVER_DEFAULT: TakeoverConfig = {
   downloadMode: 'direct',
   openTaskPanelAfterSubmit: false,
+  showDownloadNotification: true,
   enabled: false,
   consentAckVersion: 0,
   defaultAction: 'motrix',
@@ -91,6 +97,7 @@ export function parseTakeoverConfig(v: unknown): TakeoverConfig {
       typeof c.openTaskPanelAfterSubmit === 'boolean'
         ? c.openTaskPanelAfterSubmit
         : c.autoOpenPopup === true,
+    showDownloadNotification: c.showDownloadNotification !== false,
     enabled: c.enabled,
     consentAckVersion: c.consentAckVersion,
     defaultAction: c.defaultAction,

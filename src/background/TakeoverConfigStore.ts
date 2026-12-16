@@ -83,6 +83,18 @@ export class TakeoverConfigStore {
     })
   }
 
+  async patchDownloadNotification(
+    showDownloadNotification: boolean
+  ): Promise<TakeoverConfig> {
+    return enqueue(async () => {
+      if (typeof showDownloadNotification !== 'boolean')
+        throw new Error('invalid download notification setting')
+      const next = { ...(await this.get()), showDownloadNotification }
+      await browser.storage.local.set({ [TAKEOVER_CONFIG_KEY]: next })
+      return next
+    })
+  }
+
   async patchDownloadMode(downloadMode: DownloadMode): Promise<TakeoverConfig> {
     return enqueue(async () => {
       if (downloadMode !== 'confirm' && downloadMode !== 'direct')

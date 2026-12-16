@@ -207,6 +207,10 @@ export interface MessageMap {
     request: { openTaskPanelAfterSubmit: boolean }
     response: import('@/shared/takeover').TakeoverConfig
   }
+  'bg.patchDownloadNotification': {
+    request: { showDownloadNotification: boolean }
+    response: import('@/shared/takeover').TakeoverConfig
+  }
   'bg.patchSiteExclusion': {
     request: { domain: string; excluded: boolean }
     response: import('@/shared/takeover').TakeoverConfig

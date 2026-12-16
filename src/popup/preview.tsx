@@ -89,6 +89,7 @@ let previewEndpoint: PreviewEndpoint = {
 let previewTakeover: TakeoverConfig = {
   downloadMode: 'direct',
   openTaskPanelAfterSubmit: false,
+  showDownloadNotification: true,
   enabled: previewParams.get('pairing') !== 'none',
   consentAckVersion: 1,
   defaultAction: 'motrix',
@@ -184,9 +185,10 @@ const previewRuntime = {
         }
         return previewTakeover
       case 'bg.patchTaskPanelPreference':
+      case 'bg.patchDownloadNotification':
         previewTakeover = {
           ...previewTakeover,
-          ...(request.payload as { openTaskPanelAfterSubmit: boolean }),
+          ...(request.payload as Partial<TakeoverConfig>),
         }
         return previewTakeover
       case 'bg.patchSiteExclusion': {

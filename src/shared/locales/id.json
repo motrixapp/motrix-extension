@@ -230,10 +230,13 @@
       "website": "Situs resmi"
     },
     "title": "Setelan Ekstensi Motrix",
+    "downloadNotification": {
+      "title": "Notifikasi unduhan",
+      "description": "Tampilkan notifikasi saat unduhan ditambahkan ke Motrix.",
+      "small": "Kecil",
+      "panel": "Panel lengkap"
+    },
     "taskPanel": {
-      "title": "Panel tugas",
-      "openAfterSubmit": "Buka panel tugas setelah menambahkan unduhan",
-      "description": "Otomatis membuka panel setelah unduhan ditambahkan ke Motrix, termasuk melalui klik kanan dan pengambilalihan otomatis. Beberapa unduhan yang ditambahkan berurutan hanya membuka panel sekali.",
       "unsupported": "Versi browser Anda terlalu lama untuk membuka popup ekstensi secara otomatis. Silakan perbarui ke Chrome / Edge 127+ atau Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Kecualikan situs saat ini",
       "excludeCurrentSiteDescription": "Tetap unduh dari {{site}} di browser",
       "noCurrentSite": "Halaman ini tidak memiliki domain situs yang dapat dikecualikan.",
-      "inheritedExclusion": "{{site}} termasuk dalam pengecualian untuk {{domain}}. Ubah di Semua setelan.",
-      "taskPanelDescription": "Buka setelah unduhan ditambahkan lewat klik kanan, pengambilalihan, atau cara lainnya"
+      "inheritedExclusion": "{{site}} termasuk dalam pengecualian untuk {{domain}}. Ubah di Semua setelan."
     },
     "quickAdd": {
       "title": "Tugas baru",
@@ -567,7 +569,6 @@
     "previewTitle": "Pratinjau offline Safari",
     "previewHelp": "Anda dapat menemukan sumber daya. Koneksi ke Motrix dan pengiriman unduhan tidak tersedia dalam pratinjau ini.",
     "unsupportedFeature": "Fitur ini tidak tersedia di Safari.",
-    "confirmDownloadDescription": "Buka formulir konfirmasi untuk unduhan melalui klik kanan. Nonaktifkan untuk langsung mengirim ke Motrix.",
-    "taskPanelDescription": "Buka panel tugas setelah unduhan ditambahkan."
+    "confirmDownloadDescription": "Buka formulir konfirmasi untuk unduhan melalui klik kanan. Nonaktifkan untuk langsung mengirim ke Motrix."
   }
 }

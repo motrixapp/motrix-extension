@@ -230,10 +230,13 @@
       "website": "Offisielt nettsted"
     },
     "title": "Innstillinger for Motrix-utvidelsen",
+    "downloadNotification": {
+      "title": "Nedlastingsvarsel",
+      "description": "Vis et varsel når en nedlasting legges til i Motrix.",
+      "small": "Lite",
+      "panel": "Fullt panel"
+    },
     "taskPanel": {
-      "title": "Oppgavepanel",
-      "openAfterSubmit": "Åpne oppgavepanelet når en nedlasting legges til",
-      "description": "Åpne oppgavepanelet automatisk når en nedlasting legges til i Motrix, også via høyreklikk eller automatisk overtakelse. Flere nedlastinger lagt til raskt etter hverandre åpner det bare én gang.",
       "unsupported": "Nettleserversjonen er for gammel til å åpne utvidelsen automatisk. Oppgrader til Chrome / Edge 127+ eller Firefox 149+."
     },
     "downloadMode": {
@@ -292,8 +295,7 @@
       "excludeCurrentSite": "Unnta gjeldende nettsted",
       "excludeCurrentSiteDescription": "La nettleseren håndtere nedlastinger fra {{site}}",
       "noCurrentSite": "Denne siden har ikke noe nettstedsdomene som kan unntas.",
-      "inheritedExclusion": "{{site}} omfattes av unntaket for {{domain}}. Endre dette i alle innstillinger.",
-      "taskPanelDescription": "Åpne etter at nedlastinger legges til via høyreklikk, automatisk overtakelse eller på andre måter"
+      "inheritedExclusion": "{{site}} omfattes av unntaket for {{domain}}. Endre dette i alle innstillinger."
     },
     "quickAdd": {
       "title": "Ny oppgave",
@@ -567,7 +569,6 @@
     "previewTitle": "Frakoblet forhåndsvisning for Safari",
     "previewHelp": "Du kan finne ressurser. Tilkobling til Motrix og sending av nedlastinger er ikke tilgjengelig i denne forhåndsvisningen.",
     "unsupportedFeature": "Denne funksjonen er ikke tilgjengelig i Safari.",
-    "confirmDownloadDescription": "Åpne et bekreftelsesskjema for nedlastinger via høyreklikk. Slå av for å sende direkte til Motrix.",
-    "taskPanelDescription": "Åpne oppgavepanelet etter at en nedlasting er lagt til."
+    "confirmDownloadDescription": "Åpne et bekreftelsesskjema for nedlastinger via høyreklikk. Slå av for å sende direkte til Motrix."
   }
 }
