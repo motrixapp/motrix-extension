@@ -20,9 +20,9 @@ function setup(
   const local = {
     get: async () => ({ ...saved }),
     set: async (data: object) => Object.assign(saved, data),
-    remove: async (k: string) => {
+    remove: vi.fn(async (k: string) => {
       delete saved[k]
-    },
+    }),
   }
   const downloads = {
     onCreated: { addListener: vi.fn() },
@@ -65,12 +65,13 @@ function setup(
       return { action: 'cancel' as const }
     }
   )
+  const getConfig = vi.fn(async () => ({
+    ...TAKEOVER_DEFAULT,
+    enabled: true,
+    downloadMode: 'confirm' as const,
+  }))
   registerNativeConfirmation({
-    getConfig: async () => ({
-      ...TAKEOVER_DEFAULT,
-      enabled: true,
-      downloadMode: 'confirm',
-    }),
+    getConfig,
     selfExtensionId: 'self',
     captureGuard: async () => ({
       origin: 'auto',
@@ -86,6 +87,9 @@ function setup(
   })
   return {
     create: () => downloads.onCreated.addListener.mock.calls[0]![0](item),
+    getConfig,
+    request,
+    remove: local.remove,
     item,
     downloads,
     report,
@@ -93,6 +97,26 @@ function setup(
     submit,
   }
 }
+
+it('skips the form if the browser resumes during the final policy read', async () => {
+  const f = setup('ok')
+  const config = await f.getConfig()
+  f.getConfig.mockImplementation(async () => {
+    if (f.item.paused) f.item.paused = false
+    return config
+  })
+  f.create()
+  await vi.waitFor(() =>
+    expect(f.remove).toHaveBeenCalledWith('motrix.pausedDownload.42')
+  )
+  expect(f.downloads.pause).toHaveBeenCalledOnce()
+  expect(f.request).not.toHaveBeenCalled()
+  expect(f.submit).not.toHaveBeenCalled()
+  expect(f.downloads.cancel).not.toHaveBeenCalled()
+  expect(f.downloads.resume).not.toHaveBeenCalled()
+  expect(f.report).not.toHaveBeenCalled()
+})
+
 it.each(['unknown', 'rejected', 'cleanup'] as const)(
   'preserves ownership after %s',
   async (fault) => {

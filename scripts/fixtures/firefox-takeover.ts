@@ -10,6 +10,7 @@ import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { createConfirmedDownloadActions } from '@/background/confirmedDownload'
 import { DownloadConfirmationService } from '@/background/DownloadConfirmationService'
+import { DownloadSubmissionService } from '@/background/DownloadSubmissionService'
 import {
   DownloadOutcomeUnknownError,
   DownloadPreparationError,
@@ -231,24 +232,39 @@ const service = new DownloadConfirmationService({
     }
   },
 })
+const submissions = new DownloadSubmissionService({
+  captureGuard: deps.captureGuard,
+  isPaired: deps.isPaired,
+  manager: {
+    clearGateAndStart: async () => {},
+    ensureReady: async () => {},
+    submitDownload: async (params, options) => {
+      await options?.onSubmitting?.()
+      options?.assertCurrent?.()
+      return submit(params)
+    },
+  },
+  storage: {
+    get: (key) => browser.storage.session.get(key),
+    set: async (items) => {
+      await browser.storage.session.set(items)
+      if (caseName !== 'early-confirm-resumed' || nativeId === undefined) return
+      // Resume the original while the last session write before dispatch is pending.
+      const records = await submissions.list('fixture')
+      if (records.some((op) => op.state === 'submitting')) {
+        await browser.downloads.resume(nativeId)
+        observations.push({ event: 'resumed-before-send', id: nativeId })
+      }
+    },
+  },
+})
 const actions: Parameters<typeof registerNativeConfirmation>[0]['actions'] = (
   target,
   guard,
   beforeSend
 ) =>
   createConfirmedDownloadActions(
-    {
-      ...deps,
-      confirmation: service,
-      submissions: {
-        run: async (request, prepare) => {
-          const params = await prepare({ assertCurrent() {} } as Parameters<
-            typeof prepare
-          >[0])
-          return submit({ ...params, idempotencyKey: request.idempotencyKey })
-        },
-      },
-    },
+    { ...deps, confirmation: service, submissions },
     target,
     guard,
     beforeSend
@@ -390,6 +406,7 @@ Object.assign(window, {
         'early-protected',
         'early-protected-direct',
         'early-confirm-browser',
+        'early-confirm-resumed',
         'early-confirm-rejected',
         'early-confirm-unavailable',
       ].includes(input.name)

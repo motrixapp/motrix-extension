@@ -425,15 +425,15 @@ async function holdForDecision(
         alreadyPaused = true
       }
     }
-    const assertPaused = async () => {
-      const now = await live(lease)
-      if (!held(now)) throw new Error('original download no longer paused')
-    }
-    await assertPaused()
-    await current()
-    const beforeSend = async () => {
+    const stillHeld = async () => {
+      // A resume during the policy read has no draft to dismiss yet.
       await current()
-      await assertPaused()
+      return held(await live(lease))
+    }
+    if (!(await stillHeld())) return
+    const beforeSend = async () => {
+      if (!(await stillHeld()))
+        throw new Error('original download no longer paused')
     }
     const base = deps.actions(target, guard, beforeSend)
     await deps.confirmation.request(

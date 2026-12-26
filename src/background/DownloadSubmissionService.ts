@@ -95,6 +95,7 @@ export class DownloadSubmissionService {
       resourceKey: string
       directory?: DirectorySelection | undefined
       pairIfNeeded?: boolean | undefined
+      beforeSend?: (() => Promise<void>) | undefined
     },
     prepare: (context: DownloadPreparation) => Promise<DownloadSubmitParams>
   ): Promise<DownloadSubmitResult> {
@@ -176,7 +177,8 @@ export class DownloadSubmissionService {
       { assertCurrent, deadlineAt },
       prepare,
       input.pairIfNeeded === true,
-      input.directory
+      input.directory,
+      input.beforeSend
     )
     this.flights.set(record.id, operation)
     try {
@@ -196,7 +198,8 @@ export class DownloadSubmissionService {
     context: DownloadPreparation,
     prepare: (context: DownloadPreparation) => Promise<DownloadSubmitParams>,
     pairIfNeeded: boolean,
-    directory?: DirectorySelection
+    directory?: DirectorySelection,
+    beforeSend?: () => Promise<void>
   ): Promise<DownloadSubmitResult> {
     try {
       await this.persist()
@@ -228,6 +231,9 @@ export class DownloadSubmissionService {
             record.state = 'submitting'
             record.updatedAt = this.now()
             await this.persist()
+            // A browser download can resume while we persist the operation.
+            if (beforeSend)
+              await beforeDeadline(beforeSend(), context.deadlineAt)
           },
         }
       )
