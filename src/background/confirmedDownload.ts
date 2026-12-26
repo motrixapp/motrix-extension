@@ -67,6 +67,7 @@ export function createConfirmedDownloadActions(
           source: 'direct',
           directory: options.directory,
           pairIfNeeded: true,
+          beforeSend,
           resourceKey: JSON.stringify([target.url, options]),
         },
         async ({ assertCurrent }) => {
@@ -78,9 +79,6 @@ export function createConfirmedDownloadActions(
             guard,
             options
           )
-          guard.assertCurrent()
-          assertCurrent()
-          await beforeSend?.()
           guard.assertCurrent()
           assertCurrent()
           return params

@@ -137,6 +137,7 @@ try {
         'early-document-confirm',
         'early-confirm-cancel',
         'early-confirm-browser',
+        'early-confirm-resumed',
         'early-confirm-rejected',
         'early-confirm-unavailable',
         'early-protected',
@@ -246,6 +247,13 @@ try {
     assert.equal(r.nativeCount, 1, name)
     const [item] = r.native
     const held = r.observations.find((o) => o.event === 'confirmation-hold')
+    if (name === 'early-confirm-resumed')
+      assert.ok(
+        r.observations.some(
+          (o) => o.event === 'resumed-before-send' && o.id === item.id
+        ),
+        name
+      )
     if (
       (name.startsWith('early-confirm-') && !name.endsWith('unavailable')) ||
       name === 'early-document-confirm'
